@@ -1,0 +1,217 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+/* Vite ki default index.css layout na bigade */
+body {
+  display: block;
+  min-width: 0;
+  overscroll-behavior: none;
+
+}
+
+#root {
+  max-width: none;
+}
+
+.app {
+  /* board hamesha square: width, bachi hui height, ya 560px, jo chhota ho */
+  --board: max(180px, min(100vw - 20px, 100vh - 205px, 560px));
+  --board: max(180px, min(100vw - 20px, 100dvh - 205px, 560px));
+
+  height: 100vh;
+  height: 100dvh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 8px;
+  padding: 10px;
+   background-color: rgb(13, 29, 34);
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+h1 {
+  color: #39e75f;
+  font-size: clamp(22px, 5vmin, 36px);
+  line-height: 1.2;
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-top: 4px;
+  font-size: clamp(15px, 3vmin, 21px);
+}
+
+.board-wrap {
+  position: relative;
+  width: var(--board);
+  height: var(--board);
+  flex-shrink: 0;
+  touch-action: none; /* swipe karte waqt page scroll na ho */
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  grid-template-rows: repeat(20, minmax(0, 1fr));
+  width: 100%;
+  height: 100%;
+  background: #1c2935;
+  border: 3px solid #39e75f;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.cell {
+  border: 1px solid #22313f;
+}
+
+.snake {
+  background: #39e75f;
+  border-radius: 25%;
+}
+
+.head {
+  background: #b5ff00;
+  border-radius: 40%;
+}
+
+.food {
+  background: #ff4545;
+  border-radius: 50%;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(16, 24, 32, 0.75);
+  border-radius: 6px;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.primary {
+  padding: 12px 28px;
+  background: #39e75f;
+  color: #101820;
+}
+
+.pause {
+  padding: 8px 18px;
+  background: #2b3d4f;
+  color: white;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.hint {
+  color: #bbb;
+  font-size: 13px;
+}
+
+/* D-pad sirf touch devices par */
+.dpad {
+  display: none;
+  grid-template-columns: repeat(3, 64px);
+  grid-template-rows: repeat(2, 48px);
+  grid-template-areas:
+    ". up ."
+    "left down right";
+  gap: 6px;
+}
+
+.dpad button {
+  background: #2b3d4f;
+  color: white;
+  font-size: 20px;
+  touch-action: none;
+}
+
+.dpad button:active {
+  background: #39e75f;
+  color: #101820;
+}
+
+.up { grid-area: up; }
+.down { grid-area: down; }
+.left { grid-area: left; }
+.right { grid-area: right; }
+
+@media (pointer: coarse) {
+  .app {
+    --board: max(180px, min(100vw - 20px, 100vh - 325px, 560px));
+    --board: max(180px, min(100vw - 20px, 100dvh - 325px, 560px));
+  }
+
+  .dpad {
+    display: grid;
+  }
+
+  .hint {
+    display: none;
+  }
+}
+
+/* Chhoti height: layout vertical hi rahe, jagah bachane ke liye D-pad chhupta hai (swipe chalta hai) */
+@media (max-height: 560px) {
+  .app {
+    --board: max(180px, min(100vw - 20px, 100vh - 170px, 560px));
+    --board: max(180px, min(100vw - 20px, 100dvh - 170px, 560px));
+    gap: 5px;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+
+  .stats {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+
+  .dpad,
+  .hint {
+    display: none;
+  }
+}
